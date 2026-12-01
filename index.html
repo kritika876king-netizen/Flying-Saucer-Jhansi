@@ -1,1 +1,670 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1c1a1a">
+<title>Flying Saucer Jhansi | Fine Dining</title>
+<meta name="description" content="Experience fine dining at Flying Saucer Jhansi. Explore our menu, book tables and order online.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --black: #1c1a1a;
+  --teal: #29373f;
+  --brown: #6a493f;
+  --rose: #c09b8d;
+  --grey: #76767b;
+  --gold: #d6ad65;
+  --white: #f8f3ed;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+img, video {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: min(1200px, 92%);
+  margin: auto;
+}
+
+.gold {
+  color: var(--gold);
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(38px, 6vw, 65px);
+  text-align: center;
+  color: var(--gold);
+  margin-bottom: 15px;
+}
+
+.section-subtitle {
+  color: #c9bcb3;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 45px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 27px;
+  border: 1px solid var(--gold);
+  border-radius: 30px;
+  color: var(--gold);
+  background: transparent;
+  transition: .35s;
+}
+
+.btn:hover {
+  background: var(--gold);
+  color: var(--black);
+}
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: rgba(20,18,17,.88);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(214,173,101,.2);
+}
+
+.navbar {
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.logo span {
+  display: block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 10px;
+  letter-spacing: 6px;
+  text-align: center;
+  margin-top: 7px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 12px;
+}
+
+.nav-links a {
+  transition: .3s;
+}
+
+.nav-links a:hover {
+  color: var(--gold);
+}
+
+.nav-book {
+  background: var(--gold);
+  color: var(--black);
+  padding: 11px 18px;
+  border-radius: 25px;
+  font-weight: 600;
+}
+
+.menu-toggle {
+  display: none;
+  color: var(--gold);
+  background: none;
+  border: 0;
+  font-size: 28px;
+}
+  
+/* ===== PREMIUM HERO SECTION ===== */
+
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #1c1a1a;
+  overflow: hidden;
+  padding-top: 90px;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.85),rgba(0,0,0,.2)),
+    url('restaurant-front.jpg') center/cover no-repeat;
+  transform: scale(1.08);
+  animation: heroZoom 12s ease-in-out infinite alternate;
+}
+
+@keyframes heroZoom {
+  from { transform: scale(1.08); }
+  to { transform: scale(1.17); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  padding: 50px 7%;
+  animation: fadeUp 1.5s ease both;
+}
+
+.hero-tag {
+  color: var(--gold);
+  letter-spacing: 5px;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: clamp(55px,9vw,105px);
+  line-height: .95;
+  color: #fff;
+}
+
+.hero h1 span {
+  display: block;
+  color: var(--gold);
+  font-style: italic;
+}
+
+.hero-content p {
+  color: #eee;
+  margin: 25px 0;
+  line-height: 1.9;
+  max-width: 500px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.hero-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 3;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 20px;
+  background: rgba(15,13,12,.88);
+  border-top: 1px solid var(--gold);
+}
+
+.hero-info div {
+  text-align: center;
+}
+
+.hero-info strong {
+  display: block;
+  color: var(--gold);
+  font-size: 13px;
+}
+
+.hero-info span {
+  font-size: 12px;
+  color: #eee;
+}
+
+.open-status {
+  color: #72d99a !important;
+}
+
+.scroll-down {
+  position: absolute;
+  bottom: 110px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--gold);
+  z-index: 4;
+  animation: float 2s infinite;
+}
+
+@keyframes float {
+  50% { transform: translate(-50%,10px); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== CINEMATIC VIDEO SECTION ===== */
+
+.video-section {
+  padding: 100px 0;
+  background: var(--teal);
+  text-align: center;
+}
+
+.video-frame {
+  width: 100%;
+  max-width: 1000px;
+  margin: 35px auto 0;
+  overflow: hidden;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  box-shadow: 0 20px 60px #0008;
+}
+
+.video-frame video {
+  width: 100%;
+  display: block;
+}
+
+/* ===== MOBILE DESIGN ===== */
+
+@media(max-width:800px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 78px;
+    left: 0;
+    width: 100%;
+    background: #1c1a1a;
+    padding: 25px;
+    flex-direction: column;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .hero {
+    min-height: 100svh;
+  }
+
+  .hero-content {
+    padding: 35px 6%;
+  }
+
+  .hero-info {
+    position: relative;
+  }
+
+  .scroll-down {
+    display: none;
+  }
+}
+
+/* ===== COMMON SECTIONS ===== */
+
+.content-section {
+  padding: 90px 0;
+  background: var(--black);
+}
+
+.content-section.alt {
+  background: var(--teal);
+}
+
+.gold-line {
+  width: 70px;
+  height: 2px;
+  background: var(--gold);
+  margin: 20px auto 40px;
+}
+
+/* ===== MENU ===== */
+
+.menu-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 35px;
+}
+
+.menu-tabs button {
+  padding: 11px 22px;
+  background: transparent;
+  border: 1px solid var(--rose);
+  color: var(--white);
+  border-radius: 30px;
+}
+
+.menu-tabs button.active,
+.menu-tabs button:hover {
+  background: var(--gold);
+  color: var(--black);
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+}
+
+.menu-card {
+  background: #282323;
+  border: 1px solid #594638;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: .4s;
+}
+
+.menu-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold);
+}
+
+.menu-card img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.menu-details {
+  padding: 20px;
+}
+
+.menu-details h3 {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 25px;
+  color: var(--gold);
+}
+
+.menu-details p {
+  font-size: 12px;
+  color: #c9bcb3;
+  margin: 8px 0 15px;
+}
+
+.menu-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.menu-price {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* ===== GALLERY ===== */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: .5s;
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.035);
+}
+
+/* ===== BOOKING & ORDER ===== */
+
+.booking-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.form-card {
+  background: #292323;
+  border: 1px solid #6a493f;
+  border-radius: 15px;
+  padding: 30px;
+}
+
+.form-card h3 {
+  color: var(--gold);
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.form-card input,
+.form-card select,
+.form-card textarea {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 15px;
+  background: #1c1a1a;
+  border: 1px solid #62504a;
+  border-radius: 7px;
+  color: white;
+  font-family: inherit;
+}
+
+.form-card input:focus,
+.form-card select:focus,
+.form-card textarea:focus {
+  outline: 1px solid var(--gold);
+}
+
+.form-card button {
+  width: 100%;
+}
+
+/* ===== REVIEWS ===== */
+
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.review-card {
+  background: #292323;
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #594638;
+}
+
+.review-stars {
+  color: var(--gold);
+  margin-bottom: 15px;
+}
+
+/* ===== CONTACT ===== */
+
+.contact-section {
+  padding: 75px 0;
+  background: #121111;
+  text-align: center;
+}
+
+.contact-section p {
+  color: #c9bcb3;
+  line-height: 2;
+  margin: 12px 0;
+}
+
+.footer {
+  text-align: center;
+  padding: 30px;
+  background: #0b0a0a;
+  color: #aaa;
+  font-size: 12px;
+}
+
+@media(max-width:800px) {
+  .menu-grid,
+  .gallery-grid,
+  .review-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .booking-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width:520px) {
+  .menu-grid,
+  .gallery-grid,
+  .review-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-grid img {
+    height: 230px;
+  }
+
+  .form-card {
+    padding: 20px;
+  }
+}
+
+</style>
+</head>
+  
+<header>
+  <div class="container navbar">
+    <a href="#" class="logo">
+      Flying Saucer
+      <span>JHANSI</span>
+    </a>
+
+    <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('active')">☰</button>
+
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#booking">Booking</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-book" href="#booking">Book a Table</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">WELCOME TO FLYING SAUCER</div>
+
+    <h1>
+      Experience
+      <span>Fine Dining</span>
+    </h1>
+
+    <p>
+      Great Food. Great Ambience. Great Times.
+      Discover an unforgettable dining experience
+      at Flying Saucer Jhansi.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#menu" class="btn">Explore Menu →</a>
+      <a href="#booking" class="btn">Book a Table</a>
+    </div>
+  </div>
+
+  <div class="scroll-down">SCROLL ↓</div>
+
+  <div class="hero-info">
+    <div>
+      <strong>OPENING</strong>
+      <span>12:00 PM</span>
+    </div>
+    <div>
+      <strong>CLOSING</strong>
+      <span>12:30 AM</span>
+    </div>
+    <div>
+      <strong>LOCATION</strong>
+      <span>Civil Lines, Jhansi</span>
+    </div>
+    <div>
+      <strong class="open-status" id="restaurantStatus">● CHECKING</strong>
+      <span>Restaurant Status</span>
+    </div>
+  </div>
+</section>
+
+<section class="video-section" id="about">
+  <div class="container">
+    <h2 class="section-title">The Flying Saucer Experience</h2>
+    <p class="section-subtitle">
+      A place for unforgettable moments
+    </p>
+
+    <div class="video-frame">
+      <video
+        src="restaurant-scroll.mp4"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata">
+      </video>
+    </div>
+  </div>
+</section>
+<body>
+</body>
+</html>
+
