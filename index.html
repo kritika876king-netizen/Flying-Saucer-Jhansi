@@ -1,1 +1,1888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1c1a1a">
 
+<title>Flying Saucer Jhansi | Luxury Dining Experience</title>
+
+<meta name="description" content="Experience premium dining at Flying Saucer Jhansi. Explore our food menu, ambience, gallery and table booking.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --black: #1c1a1a;
+  --blue: #29373f;
+  --brown: #6a493f;
+  --rose: #c09b8d;
+  --grey: #76767b;
+  --white: #f8f4ef;
+  --gold: #c8a779;
+  --muted: #aaa19a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--black);
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+img, video {
+  display: block;
+  max-width: 100%;
+}
+
+.container {
+  width: min(1200px, 90%);
+  margin: auto;
+}
+
+.section {
+  padding: 110px 0;
+}
+
+.section-label {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 6vw, 76px);
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+.gold-text {
+  color: var(--rose);
+}
+
+.muted-text {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 28px;
+  border: 1px solid var(--gold);
+  color: var(--white);
+  background: transparent;
+  letter-spacing: 1px;
+  font-size: 12px;
+  transition: .35s ease;
+}
+
+.btn:hover {
+  background: var(--gold);
+  color: var(--black);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .9s ease, transform .9s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width:768px) {
+  .section {
+    padding: 75px 0;
+  }
+
+  .container {
+    width: 90%;
+  }
+}
+</style>
+</head>
+
+<style>
+/* ===== PART 2: NAVIGATION ===== */
+
+.navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 24px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,.15);
+  background: rgba(20,18,17,.25);
+  backdrop-filter: blur(10px);
+}
+
+.brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 29px;
+  letter-spacing: 3px;
+  color: var(--white);
+}
+
+.brand span {
+  display: block;
+  color: var(--gold);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px;
+  letter-spacing: 6px;
+  text-align: center;
+  margin-top: 3px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-links a {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: .3s;
+}
+
+.nav-links a:hover {
+  color: var(--gold);
+}
+
+.nav-call {
+  border: 1px solid var(--gold);
+  padding: 12px 20px;
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* ===== CINEMATIC HERO ===== */
+
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 650px;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--black);
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  animation: heroZoom 18s ease-in-out infinite alternate;
+}
+
+@keyframes heroZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.12); }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg,
+      rgba(0,0,0,.55),
+      rgba(0,0,0,.25) 45%,
+      rgba(0,0,0,.85)),
+    linear-gradient(90deg,
+      rgba(0,0,0,.35),
+      transparent,
+      rgba(0,0,0,.35));
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  max-width: 950px;
+  padding-top: 70px;
+  animation: heroReveal 1.5s ease both;
+}
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(45px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-tag {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(54px, 9vw, 112px);
+  font-weight: 500;
+  line-height: .95;
+  text-transform: uppercase;
+  text-shadow: 0 5px 35px rgba(0,0,0,.5);
+}
+
+.hero-title span {
+  display: block;
+  color: var(--rose);
+  font-style: italic;
+}
+
+.hero-description {
+  max-width: 560px;
+  margin: 28px auto 35px;
+  color: #e5ded8;
+  font-size: 14px;
+  line-height: 1.9;
+  letter-spacing: .5px;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.hero-actions .btn-primary {
+  background: var(--gold);
+  color: var(--black);
+}
+
+.hero-actions .btn-primary:hover {
+  background: var(--white);
+}
+
+.hero-rating {
+  margin-top: 38px;
+  color: #eee1d1;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.hero-rating span {
+  color: var(--gold);
+}
+
+.hero-scroll {
+  position: absolute;
+  z-index: 3;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-align: center;
+}
+
+.hero-scroll::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 38px;
+  background: var(--gold);
+  margin: 12px auto 0;
+  animation: scrollLine 1.5s infinite;
+}
+
+@keyframes scrollLine {
+  0%,100% { transform: scaleY(.5); opacity: .4; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+/* ===== MOBILE NAVIGATION ===== */
+
+@media(max-width:768px) {
+  .navbar {
+    padding: 18px 5%;
+  }
+
+  .brand {
+    font-size: 23px;
+  }
+
+  .nav-links {
+    gap: 12px;
+  }
+
+  .nav-links a {
+    display: none;
+  }
+
+  .nav-links .nav-call {
+    display: block;
+    padding: 10px 12px;
+    font-size: 9px;
+  }
+
+  .hero {
+    min-height: 600px;
+  }
+
+  .hero-title {
+    font-size: clamp(48px, 13vw, 76px);
+  }
+
+  .hero-description {
+    font-size: 12px;
+  }
+}
+</style>
+
+<!-- NAVIGATION -->
+<header class="navbar">
+  <a href="#home" class="brand">
+    FLYING SAUCER
+    <span>JHANSI</span>
+  </a>
+
+  <nav class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+    <a class="nav-call" href="tel:8960716660">
+      CALL NOW
+    </a>
+  </nav>
+</header>
+
+<!-- CINEMATIC FRONT PAGE -->
+<section class="hero" id="home">
+
+  <video
+    class="hero-video"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    poster="restaurant-front.jpg">
+    <source src="restaurant-video.mp4" type="video/mp4">
+  </video>
+
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+
+    <div class="hero-tag">
+      WELCOME TO FLYING SAUCER
+    </div>
+
+    <h1 class="hero-title">
+      Beyond
+      <span>Ordinary</span>
+      Dining
+    </h1>
+
+    <p class="hero-description">
+      Discover an extraordinary dining experience,
+      exceptional flavours and an unforgettable
+      atmosphere at Flying Saucer Jhansi.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#menu" class="btn btn-primary">
+        EXPLORE OUR MENU
+      </a>
+
+      <a href="https://wa.me/918960716660"
+         class="btn">
+        CONTACT US
+      </a>
+    </div>
+
+    <div class="hero-rating">
+      <span>★★★★★</span>
+      &nbsp; 4.5 / 5 &nbsp; | &nbsp; 421 REVIEWS
+    </div>
+
+  </div>
+
+  <div class="hero-scroll">
+    SCROLL TO EXPLORE
+  </div>
+
+</section>
+<!-- ABOUT SECTION -->
+<section class="about-section" id="about">
+  <div class="about-container">
+    <div class="about-image">
+      <img src="restaurant-front.jpg" alt="Flying Saucer Jhansi Restaurant">
+      <div class="about-image-label">A PLACE TO EXPERIENCE</div>
+    </div>
+
+    <div class="about-content">
+      <p class="section-tag">WELCOME TO FLYING SAUCER</p>
+      <h2>More Than Just<br><span>Good Food.</span></h2>
+      <p>
+        Welcome to Flying Saucer Jhansi, where great food,
+        beautiful ambience and memorable moments come together.
+        Enjoy a special dining experience with your friends and family
+        at our restaurant in Civil Lines, Jhansi.
+      </p>
+
+      <div class="about-details">
+        <div>
+          <strong>4.5 / 5</strong>
+          <span>Google Rating</span>
+        </div>
+        <div>
+          <strong>421+</strong>
+          <span>Customer Reviews</span>
+        </div>
+      </div>
+
+      <a class="about-button" href="#menu">EXPLORE OUR MENU</a>
+    </div>
+  </div>
+</section>
+
+<!-- HIGHLIGHTS SECTION -->
+<section class="highlights-section">
+  <div class="highlights-heading">
+    <p class="section-tag">THE FLYING SAUCER EXPERIENCE</p>
+    <h2>Made For <span>Memorable Moments</span></h2>
+  </div>
+
+  <div class="highlights-grid">
+    <div class="highlight-card">
+      <div class="highlight-icon">✦</div>
+      <h3>Delicious Food</h3>
+      <p>A wide variety of food choices for every taste.</p>
+    </div>
+
+    <div class="highlight-card">
+      <div class="highlight-icon">◇</div>
+      <h3>Beautiful Ambience</h3>
+      <p>A welcoming place to enjoy your special moments.</p>
+    </div>
+
+    <div class="highlight-card">
+      <div class="highlight-icon">♡</div>
+      <h3>Family & Friends</h3>
+      <p>Enjoy dining and celebrations together.</p>
+    </div>
+
+    <div class="highlight-card">
+      <div class="highlight-icon">✧</div>
+      <h3>Great Experience</h3>
+      <p>Make every visit a memorable experience.</p>
+    </div>
+  </div>
+</section>
+  <!-- MENU SECTION -->
+<style>
+.menu-section {
+  background: #1c1a1a;
+  color: #fff;
+  padding: 90px 6%;
+}
+
+.menu-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-tag {
+  color: #c09b8d;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.menu-heading h2 {
+  font-size: clamp(32px, 5vw, 55px);
+  margin: 12px 0;
+  font-weight: 800;
+}
+
+.menu-heading h2 span {
+  color: #c09b8d;
+}
+
+.menu-heading p {
+  color: #c5c0bd;
+}
+
+.menu-category-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  max-width: 1100px;
+  margin: 35px auto 45px;
+}
+
+.menu-category {
+  border: 1px solid #6a493f;
+  background: transparent;
+  color: #eee;
+  padding: 12px 18px;
+  border-radius: 30px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.menu-category:hover,
+.menu-category.active {
+  background: #c09b8d;
+  color: #1c1a1a;
+  border-color: #c09b8d;
+}
+
+.menu-items-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1150px;
+  margin: auto;
+}
+
+.menu-item-card {
+  background: #29373f;
+  border: 1px solid rgba(192,155,141,.2);
+  border-radius: 14px;
+  padding: 22px;
+  transition: .3s;
+}
+
+.menu-item-card:hover {
+  transform: translateY(-5px);
+  border-color: #c09b8d;
+}
+
+.menu-item-card h3 {
+  color: #fff;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.menu-item-card p {
+  color: #c5c0bd;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.menu-item-price {
+  color: #c09b8d;
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 15px;
+}
+
+@media(max-width: 750px) {
+  .menu-section {
+    padding: 65px 5%;
+  }
+
+  .menu-items-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .menu-item-card {
+    padding: 16px;
+  }
+}
+
+@media(max-width: 480px) {
+  .menu-items-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+<section class="menu-section" id="menu">
+  <div class="menu-heading">
+    <p class="section-tag">TASTE THE DIFFERENCE</p>
+    <h2>Our <span>Food Menu</span></h2>
+    <p>Discover something delicious at Flying Saucer Jhansi.</p>
+  </div>
+
+  <div class="menu-category-list">
+    <button class="menu-category active" data-category="all">All Menu</button>
+    <button class="menu-category" data-category="soups">Soups & Salad</button>
+    <button class="menu-category" data-category="gourmet">Chef's Gourmet Special</button>
+    <button class="menu-category" data-category="continental">Continental Mains</button>
+    <button class="menu-category" data-category="chinese">Chinese & Thai Mains</button>
+    <button class="menu-category" data-category="rolls">Rolls</button>
+    <button class="menu-category" data-category="momos">Savory Momos</button>
+    <button class="menu-category" data-category="small-veg">Small Plates (Veg)</button>
+    <button class="menu-category" data-category="small-nonveg">Small Plates (Non-Veg)</button>
+    <button class="menu-category" data-category="local">Local Flavours</button>
+    <button class="menu-category" data-category="fries">Signature Fries & Wings</button>
+    <button class="menu-category" data-category="kebab">Kebab & Tikka</button>
+    <button class="menu-category" data-category="dimsum">Dimsum</button>
+    <button class="menu-category" data-category="sizzling">Sizzling World</button>
+    <button class="menu-category" data-category="platters">House Platters</button>
+    <button class="menu-category" data-category="pizza">Oven Pizza</button>
+    <button class="menu-category" data-category="pasta">Pasta & Risotto</button>
+    <button class="menu-category" data-category="grill">From the Grill</button>
+    <button class="menu-category" data-category="large-veg">Large Plates (Veg)</button>
+    <button class="menu-category" data-category="large-nonveg">Large Plates (Non-Veg)</button>
+    <button class="menu-category" data-category="breads">Indian Breads</button>
+    <button class="menu-category" data-category="rice">Rice & Noodles</button>
+    <button class="menu-category" data-category="raita">Raita</button>
+    <button class="menu-category" data-category="dessert">Dessert</button>
+  </div>
+
+  <div class="menu-items-grid" id="menuItemsGrid">
+    <div class="menu-item-card">
+      <h3>Our Full Menu</h3>
+      <p>Food items and their original prices will appear here.</p>
+    </div>
+  </div>
+</section>
+  <!-- PART 5: MENU DATA AND FUNCTIONAL FILTER -->
+
+<style>
+.menu-tools {
+  max-width: 1150px;
+  margin: 0 auto 28px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.menu-search {
+  flex: 1;
+  min-width: 220px;
+  padding: 15px 18px;
+  border: 1px solid #6a493f;
+  border-radius: 8px;
+  background: #29373f;
+  color: white;
+  font-size: 15px;
+  outline: none;
+}
+
+.menu-search::placeholder {
+  color: #c5c0bd;
+}
+
+.menu-item-card[hidden] {
+  display: none !important;
+}
+
+.menu-empty {
+  color: #c09b8d;
+  text-align: center;
+  padding: 25px;
+  grid-column: 1 / -1;
+}
+</style>
+
+<div class="menu-tools">
+  <input
+    type="search"
+    class="menu-search"
+    id="menuSearch"
+    placeholder="Search food items..."
+    aria-label="Search menu items"
+  >
+</div>
+
+<script>
+const flyingSaucerMenu = [
+  {
+    category: "soups",
+    items: [
+      ["Minestrone Soup",295],
+      ["Cream Of Tomato",295],
+      ["Cream Of Mushroom Soup",295],
+      ["Tomato Dhania Shorba Soup",295],
+      ["Manchow Soup (Veg)",295],
+      ["Manchow Soup (Non-Veg)",325],
+      ["Hot & Sour Soup (Veg)",295],
+      ["Hot & Sour Soup (Non-Veg)",325],
+      ["Lemon Coriander Soup (Veg)",295],
+      ["Lemon Coriander Soup (Non-Veg)",325],
+      ["Sweet Corn Soup (Veg)",295],
+      ["Sweet Corn Soup (Non-Veg)",325],
+      ["Greek Apple Salad",335],
+      ["The Earth Bowl",385],
+      ["The Caesar Salad (Veg)",345],
+      ["The Caesar Salad (Non-Veg)",395],
+      ["Seasonal Fruit Salad Bowl",395],
+      ["Roasted Chicken Orange Citrus Salad",395],
+      ["Beetroot Quinoa Avocado Feta Salad",385]
+    ]
+  },
+  {
+    category: "gourmet",
+    items: [
+      ["Quesadilla (Veg)",415],
+      ["Quesadilla (Non-Veg)",455],
+      ["Mexican Burrito Roll (Veg)",415],
+      ["Mexican Burrito Roll (Non-Veg)",455],
+      ["Chicken Lollypop",445],
+      ["Drums Of Heaven",445],
+      ["Turkish Grilled Pita Pocket (Veg)",415],
+      ["Turkish Grilled Pita Pocket (Non-Veg)",455],
+      ["Ghee Roast Chicken Taco",455],
+      ["Gochujang Korean Bao (Veg)",395],
+      ["Gochujang Korean Bao (Non-Veg)",445],
+      ["Chicken Karaage Bao",445],
+      ["Cottage Cheese Crispy Bao",395]
+    ]
+  },
+  {
+    category: "continental",
+    items: [
+      ["Italian Grilled Cottage Cheese Steak",525],
+      ["Classic Grilled Chicken Steak",595],
+      ["Lemon Butter Grilled Fish Fillet",615],
+      ["Grilled Lamb Steak With Jus",695]
+    ]
+  },
+  {
+    category: "chinese",
+    items: [
+      ["Manchurian Dumpling Dry",475],
+      ["Manchurian Dumpling Gravy",475],
+      ["Chilli Mushroom Gravy",475],
+      ["Thai Curry Green (Veg)",495],
+      ["Thai Curry Green (Non-Veg)",575],
+      ["Thai Curry Red (Veg)",495],
+      ["Thai Curry Red (Non-Veg)",575],
+      ["Hot Garlic Chicken Gravy",575],
+      ["Tangra Chilli Paneer Gravy",415],
+      ["Chicken Manchurian Gravy",575]
+    ]
+  },
+  {
+    category: "rolls",
+    items: [
+      ["Chicken Malai Tikka Roll",395],
+      ["Chicken Tikka Roll",395],
+      ["Malai Chaap Roll",335],
+      ["Paneer Tikka Roll",345],
+      ["Spicy Soya Chaap Roll",335]
+    ]
+  },
+  {
+    category: "momos",
+    items: [
+      ["Manali Delight Cottage Cheese Veg Momo",335],
+      ["Darjeeling Cilantro Chicken Momo",395]
+    ]
+  },
+  {
+    category: "small-veg",
+    items: [
+      ["Masala Papad",255],
+      ["All Day Peanut Masala",255],
+      ["Chakhna 3 Ways",315],
+      ["Saute Vegetables",355],
+      ["Honey Chilli Fries",325],
+      ["Garlic Bread",295],
+      ["Garlic Bread With Cheese",325],
+      ["Tomato Basil Bruschetta",325],
+      ["Falafel & Hummus Pita",365],
+      ["Crispy Corn Water Chestnut",365],
+      ["Maitai Spring Rolls",345],
+      ["Classic Mexican Nachos",365],
+      ["Sweet & Sour Lotus Root",345],
+      ["Tangra Chilli Paneer",365],
+      ["Oyster Mushroom Sambal",365],
+      ["Vegetable Cheesy Arancini Ball",385],
+      ["Awadhi Mushroom Galouti",395]
+    ]
+  },
+  {
+    category: "small-nonveg",
+    items: [
+      ["Masala Cheese Omelette",375],
+      ["Podi Chicken Chips",395],
+      ["Classic Mexican Nachos",395],
+      ["Chicken Basil Bruschetta",375],
+      ["Chicken Popcorn",425],
+      ["Karabi Chicken Basil",435],
+      ["Calcutta Bullet Chilli Chicken",445],
+      ["Sharabi Da Chicken",485],
+      ["Oriental Fish Garlic Chilli",485],
+      ["Herb Fish Finger",485],
+      ["Mutton Sukka",525],
+      ["Chilli Garlic Prawns",595],
+      ["Bhatti Ka Murgh",495],
+      ["Lahori Murgh Tangari",485]
+    ]
+  },
+  {
+    category: "local",
+    items: [
+      ["Amritsar Wali Kulcha Chhola",325],
+      ["Old Delhi Palak Patta Chaat",295],
+      ["Mumbai Vada Pav Sliders",325]
+    ]
+  },
+  {
+    category: "fries",
+    items: [
+      ["French Fries",275],
+      ["Peri Peri Masala Fries",285],
+      ["FS Fried Basket",345],
+      ["Wasabi Potato Wedges",325],
+      ["Peri Peri Onion Ring",335],
+      ["Sriracha Chilli Wings",355],
+      ["Chicken BBQ Wings",355],
+      ["Tandoori Chicken Wings",355]
+    ]
+  },
+  {
+    category: "kebab",
+    items: [
+      ["Palak Matar Kebab",395],
+      ["Afghani Mock Meat Kebab",415],
+      ["Lal Mirch Ka Soya Kebab",415],
+      ["Dahi Ke Kebab",415],
+      ["Peshawari Mushroom Chatpata",445],
+      ["Subz Mawa Seekh",425],
+      ["Classic Paneer Tikka",445],
+      ["Awadhi Chicken Seekh Kebab",465],
+      ["Awadhi Mutton Seekh Kebab",555],
+      ["Maharaja Tandoori Chicken",495],
+      ["Malai Chicken Tikka",485],
+      ["Classic Chicken Tikka",485],
+      ["Amritsari Fried Fish",495],
+      ["Ajwaini Mahi Tikka",575],
+      ["Tandoori Prawns",745]
+    ]
+  },
+  {
+    category: "dimsum",
+    items: [
+      ["Exotic Veg And Water Chestnut Dimsum",425],
+      ["Veg Tandoori Dimsum",435],
+      ["Mushroom Cream Cheese",455],
+      ["Tandoori Chicken Dimsum",465],
+      ["Chicken Cilantro Dimsum",485],
+      ["Spicy Chicken Dimsum",485]
+    ]
+  },
+  {
+    category: "sizzling",
+    items: [
+      ["Pan Asian Veg Sizzler",465],
+      ["Continental Blaze Veg Sizzler",465],
+      ["Pan Asian Non Veg Sizzler",565],
+      ["Continental Non Veg Sizzler",565]
+    ]
+  },
+  {
+    category: "platters",
+    items: [
+      ["The Dimsum Veg Platter",685],
+      ["The Classic Veg Platter",1065],
+      ["The Dimsum Nonveg Platter",795],
+      ["The Classic Non Veg Platter",1365]
+    ]
+  },
+  {
+    category: "pizza",
+    items: [
+      ["The Margherita Pizza",465],
+      ["Chargrilled Veggie Pizza",485],
+      ["Mushroom Jalapeno",495],
+      ["Veg Mexicana Pizza",495],
+      ["Exotic Farm Fresh Pizza",515],
+      ["Paneer Tikka Paprika Pizza",535],
+      ["Chilli Paneer Pizza",535],
+      ["Pulled BBQ Chicken Pizza",565],
+      ["Chilli Chicken Pizza",565],
+      ["Sufiyana Chicken Tikka Pizza",575]
+    ]
+  },
+  {
+    category: "pasta",
+    items: [
+      ["Penne Pesto",465],
+      ["Spaghetti Pesto",495],
+      ["Penne Arrabbiata",465],
+      ["Spaghetti Arrabbiata",495],
+      ["Penne Alfredo",465],
+      ["Spaghetti Alfredo",495],
+      ["Aglio Olio (Spaghetti)",455],
+      ["Aglio Olio (Penne)",485],
+      ["Mix Sauce Rose (Penne)",475],
+      ["Mix Sauce Rose (Spaghetti)",515],
+      ["Vegetable Lasagne",485],
+      ["Mac N Cheese",465],
+      ["Truffled Mushroom Broccoli Risotto",565],
+      ["Confit Chicken Tomato Risotto",565]
+    ]
+  },
+  {
+    category: "grill",
+    items: [
+      ["Pineapple Churrasco",485],
+      ["Greek Adana Chicken",615],
+      ["Greek Adana Mutton",725],
+      ["Persian Joojeh Kebab",625],
+      ["Chicken Shish Touk Kebab",625],
+      ["Mediterranean Spiced Prawns",795]
+    ]
+  },
+  {
+    category: "large-veg",
+    items: [
+      ["Hing Dal Tadka",395],
+      ["Dal Moradabadi",445],
+      ["Dal Makhani",415],
+      ["Vegetable Jalfrezi",435],
+      ["Banarasi Dum Aloo",435],
+      ["Mushroom Masala",465],
+      ["Kadhai Paneer",485],
+      ["Paneer Butter Masala",485],
+      ["Punjabi Soya Chaap Masala",485],
+      ["Paneer Do Pyaza",485],
+      ["Mushroom Do Pyaza",485],
+      ["Paneer Lababdar",495],
+      ["Malai Kofta",495],
+      ["Methi Matar Malai Paneer",515],
+      ["Shahi Paneer",475],
+      ["Palak Paneer Mattar",485],
+      ["Paneer Tikka Masala",475],
+      ["Paneer Bhurji",475],
+      ["Matar Mushroom",475],
+      ["Aloo Jeera",385]
+    ]
+  },
+  {
+    category: "large-nonveg",
+    items: [
+      ["Delhi Special Egg Curry",445],
+      ["Chicken Lababdar",545],
+      ["Kadhai Chicken",545],
+      ["Chicken Tikka Masala",545],
+      ["Flying Special Chicken Curry",545],
+      ["Lazeez Butter Chicken",575],
+      ["Punjabi Chicken",595],
+      ["Haandi Chicken",545],
+      ["Chicken Kaali Mirch",545],
+      ["Flying Saucer Mutton Curry",685],
+      ["Bhuna Gosht",685],
+      ["Fish Curry",625],
+      ["Mutton Rogan Josh",685],
+      ["Rajasthani Lal Maas",685]
+    ]
+  },
+  {
+    category: "breads",
+    items: [
+      ["Tandoori Roti Plain",50],
+      ["Tandoori Roti Butter",65],
+      ["Tandoori Naan Plain",75],
+      ["Tandoori Naan Butter",85],
+      ["Tandoori Naan Garlic",95],
+      ["Laccha Paratha Butter",85],
+      ["Laccha Paratha Mint",85],
+      ["Laccha Paratha Red Chilli",85],
+      ["Laccha Paratha Green Chilli",85],
+      ["Kulcha Aloo",115],
+      ["Kulcha Onion",115],
+      ["Kulcha Paneer",155],
+      ["Broccoli Kulcha",165],
+      ["Cheese Garlic Naan",165]
+    ]
+  },
+  {
+    category: "rice",
+    items: [
+      ["Steam Rice",235],
+      ["Jeera Rice",295],
+      ["Hakka Noodles Plain",255],
+      ["Hakka Noodles Egg",315],
+      ["Hakka Noodles Chicken",335],
+      ["Fried Rice Plain",285],
+      ["Fried Rice Egg",315],
+      ["Fried Rice Chicken",335],
+      ["Chilli Garlic Noodles Plain",285],
+      ["Chilli Garlic Noodles Egg",335],
+      ["Chilli Garlic Noodles Chicken",355],
+      ["House Dum Biryani Vegetable",445],
+      ["House Dum Biryani Chicken",495],
+      ["House Dum Biryani Mutton",595]
+    ]
+  },
+  {
+    category: "raita",
+    items: [
+      ["Mix Raita",285],
+      ["Fruit Raita",295],
+      ["Pineapple Raita",285],
+      ["Plain Curd",215]
+    ]
+  },
+  {
+    category: "dessert",
+    items: [
+      ["Gulab Jamun",275],
+      ["Saffron Firni",325],
+      ["Gooey Hazelnut Brownie",325],
+      ["Blue Berry Cheese Cake",385]
+    ]
+  }
+];
+
+const menuGrid = document.getElementById("menuItemsGrid");
+const menuSearch = document.getElementById("menuSearch");
+const menuButtons = document.querySelectorAll(".menu-category");
+
+function showMenu(category = "all", search = "") {
+  menuGrid.innerHTML = "";
+  let count = 0;
+  const query = search.trim().toLowerCase();
+
+  flyingSaucerMenu.forEach(group => {
+    if (category !== "all" && group.category !== category) return;
+
+    group.items.forEach(item => {
+      if (!item[0].toLowerCase().includes(query)) return;
+
+      count++;
+
+      const card = document.createElement("div");
+      card.className = "menu-item-card";
+
+      const name = document.createElement("h3");
+      name.textContent = item[0];
+
+      const price = document.createElement("div");
+      price.className = "menu-item-price";
+      price.textContent = "₹" + item[1];
+
+      card.appendChild(name);
+      card.appendChild(price);
+      menuGrid.appendChild(card);
+    });
+  });
+
+  if (count === 0) {
+    const empty = document.createElement("p");
+    empty.className = "menu-empty";
+    empty.textContent = "No food items found.";
+    menuGrid.appendChild(empty);
+  }
+}
+
+let activeMenuCategory = "all";
+
+menuButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    menuButtons.forEach(btn => btn.classList.remove("active"));
+    button.classList.add("active");
+    activeMenuCategory = button.dataset.category;
+    showMenu(activeMenuCategory, menuSearch.value);
+  });
+});
+
+menuSearch.addEventListener("input", () => {
+  showMenu(activeMenuCategory, menuSearch.value);
+});
+
+showMenu();
+</script>
+  <!-- PART 6: SHOPPING CART -->
+
+<style>
+.cart-section {
+  background: #29373f;
+  color: white;
+  padding: 70px 6%;
+}
+
+.cart-container {
+  max-width: 1000px;
+  margin: auto;
+}
+
+.cart-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.cart-heading h2 {
+  font-size: 38px;
+}
+
+.cart-heading span {
+  color: #c09b8d;
+}
+
+.cart-list {
+  display: grid;
+  gap: 12px;
+}
+
+.cart-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px;
+  border: 1px solid #6a493f;
+  border-radius: 10px;
+  background: #1c1a1a;
+}
+
+.cart-row strong {
+  color: #fff;
+}
+
+.cart-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cart-controls button,
+.add-cart-button {
+  border: none;
+  background: #c09b8d;
+  color: #1c1a1a;
+  padding: 9px 14px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.add-cart-button {
+  margin-top: 14px;
+  width: 100%;
+}
+
+.cart-total {
+  text-align: right;
+  margin-top: 25px;
+  font-size: 24px;
+  color: #c09b8d;
+  font-weight: bold;
+}
+
+.cart-empty {
+  text-align: center;
+  color: #c5c0bd;
+  padding: 20px;
+}
+
+.cart-note {
+  color: #c5c0bd;
+  font-size: 13px;
+  margin-top: 12px;
+}
+</style>
+
+<section class="cart-section" id="cart">
+  <div class="cart-container">
+    <div class="cart-heading">
+      <p class="section-tag">YOUR SELECTION</p>
+      <h2>Your <span>Food Cart</span></h2>
+    </div>
+
+    <div class="cart-list" id="cartList">
+      <p class="cart-empty">Your cart is empty. Add food from our menu.</p>
+    </div>
+
+    <div class="cart-total" id="cartTotal">Total: ₹0</div>
+
+    <p class="cart-note">
+      Final order and availability will be confirmed by the restaurant.
+    </p>
+  </div>
+</section>
+
+<script>
+const customerCart = {};
+
+function addToCart(name, price) {
+  if (customerCart[name]) {
+    customerCart[name].quantity++;
+  } else {
+    customerCart[name] = {
+      price: price,
+      quantity: 1
+    };
+  }
+
+  renderCart();
+}
+
+function changeCartQuantity(name, change) {
+  if (!customerCart[name]) return;
+
+  customerCart[name].quantity += change;
+
+  if (customerCart[name].quantity <= 0) {
+    delete customerCart[name];
+  }
+
+  renderCart();
+}
+
+function renderCart() {
+  const list = document.getElementById("cartList");
+  const totalBox = document.getElementById("cartTotal");
+
+  list.innerHTML = "";
+  let total = 0;
+  let itemCount = 0;
+
+  Object.keys(customerCart).forEach(name => {
+    const item = customerCart[name];
+    const subtotal = item.price * item.quantity;
+
+    total += subtotal;
+    itemCount += item.quantity;
+
+    const row = document.createElement("div");
+    row.className = "cart-row";
+
+    const details = document.createElement("div");
+    const title = document.createElement("strong");
+    title.textContent = name;
+
+    const price = document.createElement("p");
+    price.textContent = "₹" + item.price + " × " + item.quantity;
+
+    details.appendChild(title);
+    details.appendChild(price);
+
+    const controls = document.createElement("div");
+    controls.className = "cart-controls";
+
+    const minus = document.createElement("button");
+    minus.textContent = "−";
+    minus.setAttribute("aria-label", "Decrease quantity");
+    minus.addEventListener("click", () => changeCartQuantity(name, -1));
+
+    const quantity = document.createElement("strong");
+    quantity.textContent = item.quantity;
+
+    const plus = document.createElement("button");
+    plus.textContent = "+";
+    plus.setAttribute("aria-label", "Increase quantity");
+    plus.addEventListener("click", () => changeCartQuantity(name, 1));
+
+    controls.appendChild(minus);
+    controls.appendChild(quantity);
+    controls.appendChild(plus);
+
+    row.appendChild(details);
+    row.appendChild(controls);
+    list.appendChild(row);
+  });
+
+  if (itemCount === 0) {
+    list.innerHTML =
+      '<p class="cart-empty">Your cart is empty. Add food from our menu.</p>';
+  }
+
+  totalBox.textContent = "Total: ₹" + total;
+}
+
+/* Add a cart button to every menu card */
+const originalShowMenu = showMenu;
+
+showMenu = function(category = "all", search = "") {
+  originalShowMenu(category, search);
+
+  document.querySelectorAll("#menuItemsGrid .menu-item-card").forEach(card => {
+    const title = card.querySelector("h3");
+    const priceBox = card.querySelector(".menu-item-price");
+
+    if (!title || !priceBox) return;
+
+    const name = title.textContent;
+    const price = Number(priceBox.textContent.replace("₹", ""));
+
+    const button = document.createElement("button");
+    button.className = "add-cart-button";
+    button.textContent = "ADD TO CART";
+    button.addEventListener("click", () => addToCart(name, price));
+
+    card.appendChild(button);
+  });
+};
+
+showMenu();
+</script>
+  <!-- PART 7: WHATSAPP ORDER -->
+
+<style>
+.order-section {
+  background: #1c1a1a;
+  color: white;
+  padding: 75px 6%;
+}
+
+.order-container {
+  max-width: 750px;
+  margin: auto;
+}
+
+.order-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.order-heading h2 {
+  font-size: 36px;
+}
+
+.order-heading span {
+  color: #c09b8d;
+}
+
+.order-form {
+  display: grid;
+  gap: 16px;
+  background: #29373f;
+  border: 1px solid #6a493f;
+  padding: 25px;
+  border-radius: 14px;
+}
+
+.order-form label {
+  color: #c09b8d;
+  font-size: 14px;
+}
+
+.order-form input,
+.order-form textarea,
+.order-form select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #76767b;
+  border-radius: 7px;
+  background: #1c1a1a;
+  color: white;
+  font-size: 15px;
+}
+
+.order-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.whatsapp-order-button {
+  background: #c09b8d;
+  color: #1c1a1a;
+  border: none;
+  border-radius: 7px;
+  padding: 16px;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.delivery-info {
+  color: #c5c0bd;
+  text-align: center;
+  font-size: 13px;
+}
+</style>
+
+<section class="order-section" id="order">
+  <div class="order-container">
+    <div class="order-heading">
+      <p class="section-tag">ORDER YOUR FAVOURITES</p>
+      <h2>Place Your <span>Order</span></h2>
+      <p>Send your selected food items directly to our WhatsApp.</p>
+    </div>
+
+    <form class="order-form" id="whatsappOrderForm">
+      <div>
+        <label for="customerName">Your Name</label>
+        <input id="customerName" type="text"
+          placeholder="Enter your name" required>
+      </div>
+
+      <div>
+        <label for="customerPhone">Mobile Number</label>
+        <input id="customerPhone" type="tel"
+          placeholder="Enter your mobile number"
+          pattern="[6-9][0-9]{9}" required>
+      </div>
+
+      <div>
+        <label for="deliveryAddress">Delivery Address in Jhansi</label>
+        <textarea id="deliveryAddress"
+          placeholder="Enter your complete address in Jhansi"
+          required></textarea>
+      </div>
+
+      <div>
+        <label for="orderInstructions">Special Instructions (Optional)</label>
+        <textarea id="orderInstructions"
+          placeholder="Any special instructions..."></textarea>
+      </div>
+
+      <p class="delivery-info">
+        Delivery requests are currently limited to Jhansi.
+        Availability and delivery charges will be confirmed by the restaurant.
+      </p>
+
+      <button class="whatsapp-order-button" type="submit">
+        SEND ORDER ON WHATSAPP
+      </button>
+    </form>
+  </div>
+</section>
+
+<script>
+document.getElementById("whatsappOrderForm")
+.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("customerName").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
+  const address = document.getElementById("deliveryAddress").value.trim();
+  const instructions =
+    document.getElementById("orderInstructions").value.trim();
+
+  const items = Object.keys(customerCart);
+
+  if (items.length === 0) {
+    alert("Please add food items to your cart first.");
+    return;
+  }
+
+  const total = items.reduce((sum, item) => {
+    return sum +
+      customerCart[item].price * customerCart[item].quantity;
+  }, 0);
+
+  let message = "Hello Flying Saucer Jhansi!\n";
+  message += "I want to place an order.\n\n";
+  message += "Name: " + name + "\n";
+  message += "Mobile: " + phone + "\n";
+  message += "Address: " + address + "\n\n";
+  message += "ORDER DETAILS:\n";
+
+  items.forEach(item => {
+    message += item + " × " +
+      customerCart[item].quantity + " = ₹" +
+      (customerCart[item].price * customerCart[item].quantity) +
+      "\n";
+  });
+
+  message += "\nTotal: ₹" + total;
+
+  if (instructions) {
+    message += "\nInstructions: " + instructions;
+  }
+
+  message += "\n\nPlease confirm availability and delivery charges.";
+
+  const whatsappURL =
+    "https://wa.me/918960716660?text=" +
+    encodeURIComponent(message);
+
+  window.open(whatsappURL, "_blank");
+});
+</script>
+  
+<!-- PART 8: TABLE BOOKING -->
+<style>
+.booking-section {
+  padding: 75px 6%;
+  background: #1c1a1a;
+  color: #fff;
+}
+.booking-box {
+  max-width: 650px;
+  margin: 30px auto 0;
+  padding: 28px;
+  background: #29373f;
+  border: 1px solid #6a493f;
+  border-radius: 16px;
+}
+.booking-box h3 {
+  text-align: center;
+  margin-bottom: 22px;
+  color: #c09b8d;
+}
+.booking-box input,
+.booking-box select,
+.booking-box textarea {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  border: 1px solid #76767b;
+  border-radius: 8px;
+  background: #1c1a1a;
+  color: white;
+  font-size: 15px;
+}
+.booking-box button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #c09b8d;
+  color: #1c1a1a;
+  font-weight: bold;
+  font-size: 16px;
+}
+.booking-note {
+  text-align: center;
+  color: #ddd;
+  font-size: 13px;
+  margin-top: 14px;
+}
+</style>
+
+<section class="booking-section" id="booking">
+  <h2 style="text-align:center;color:#c09b8d;">Reserve Your Table</h2>
+  <p style="text-align:center;">Plan your special moments with us</p>
+
+  <form class="booking-box" id="tableBookingForm">
+    <h3>Table Reservation</h3>
+
+    <input id="bookingName" type="text"
+      placeholder="Your Full Name" required>
+
+    <input id="bookingPhone" type="tel"
+      placeholder="Mobile Number" pattern="[0-9]{10}" required>
+
+    <input id="bookingDate" type="date" required>
+
+    <select id="bookingTime" required>
+      <option value="">Select Time</option>
+      <option>12:00 PM</option>
+      <option>01:00 PM</option>
+      <option>02:00 PM</option>
+      <option>03:00 PM</option>
+      <option>06:00 PM</option>
+      <option>07:00 PM</option>
+      <option>08:00 PM</option>
+      <option>09:00 PM</option>
+      <option>10:00 PM</option>
+    </select>
+
+    <select id="bookingGuests" required>
+      <option value="">Number of Guests</option>
+      <option>1–2 Guests</option>
+      <option>3–4 Guests</option>
+      <option>5–6 Guests</option>
+      <option>7–10 Guests</option>
+      <option>More than 10 Guests</option>
+    </select>
+
+    <textarea id="bookingMessage" rows="3"
+      placeholder="Special Request (Optional)"></textarea>
+
+    <button type="submit">Request Table Booking</button>
+
+    <p class="booking-note">
+      Your request will be sent to the restaurant on WhatsApp.
+      Booking is confirmed only after restaurant approval.
+    </p>
+  </form>
+</section>
+
+<script>
+document.getElementById("tableBookingForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("bookingName").value.trim();
+  const phone = document.getElementById("bookingPhone").value.trim();
+  const date = document.getElementById("bookingDate").value;
+  const time = document.getElementById("bookingTime").value;
+  const guests = document.getElementById("bookingGuests").value;
+  const note = document.getElementById("bookingMessage").value.trim();
+
+  if (!name || !phone || !date || !time || !guests) {
+    alert("Please fill all required details.");
+    return;
+  }
+
+  const message =
+    "TABLE BOOKING REQUEST - FLYING SAUCER JHANSI\n\n" +
+    "Name: " + name + "\n" +
+    "Mobile: " + phone + "\n" +
+    "Date: " + date + "\n" +
+    "Time: " + time + "\n" +
+    "Guests: " + guests + "\n" +
+    "Special Request: " + (note || "None");
+
+  window.open(
+    "https://wa.me/918960716660?text=" + encodeURIComponent(message),
+    "_blank"
+  );
+});
+</script>
+
+<!-- PART 9: GALLERY, INSTAGRAM & REVIEWS -->
+<style>
+.gallery-section {
+  padding: 75px 6%;
+  background: #29373f;
+  color: #fff;
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  max-width: 1100px;
+  margin: 32px auto;
+}
+.gallery-grid img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #6a493f;
+  transition: transform .4s ease;
+}
+.gallery-grid img:hover {
+  transform: scale(1.035);
+}
+.review-box {
+  max-width: 750px;
+  margin: 35px auto 0;
+  padding: 28px;
+  text-align: center;
+  background: #1c1a1a;
+  border: 1px solid #6a493f;
+  border-radius: 16px;
+}
+.review-stars {
+  color: #c09b8d;
+  font-size: 25px;
+  letter-spacing: 4px;
+}
+.gallery-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 25px;
+}
+.gallery-links a {
+  display: inline-block;
+  padding: 13px 20px;
+  border-radius: 8px;
+  background: #c09b8d;
+  color: #1c1a1a;
+  text-decoration: none;
+  font-weight: bold;
+}
+@media(max-width:700px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .gallery-grid img {
+    height: 160px;
+  }
+}
+@media(max-width:420px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+  .gallery-grid img {
+    height: 220px;
+  }
+}
+</style>
+
+<section class="gallery-section" id="gallery">
+  <h2 style="text-align:center;color:#c09b8d;">Moments at Flying Saucer</h2>
+  <p style="text-align:center;">A glimpse of food, ambience and good times</p>
+
+  <div class="gallery-grid">
+    <img src="restaurant-gallery-1.jpg" alt="Restaurant gallery photo 1" loading="lazy">
+    <img src="restaurant-gallery-2.jpg" alt="Restaurant gallery photo 2" loading="lazy">
+    <img src="restaurant-gallery-3.jpg" alt="Restaurant gallery photo 3" loading="lazy">
+    <img src="restaurant-gallery-4.jpg" alt="Restaurant gallery photo 4" loading="lazy">
+    <img src="restaurant-gallery-5.jpg" alt="Restaurant gallery photo 5" loading="lazy">
+    <img src="restaurant-gallery-6.jpg" alt="Restaurant gallery photo 6" loading="lazy">
+  </div>
+
+  <div class="review-box">
+    <h3 style="color:#c09b8d;">Guest Reviews</h3>
+    <div class="review-stars">★★★★★</div>
+    <h2>4.5 / 5</h2>
+    <p>Based on 421 reviews</p>
+    <p>
+      Guests appreciate the well-prepared food, inviting ambience
+      and attentive service. A welcoming place for family gatherings
+      and special occasions.
+    </p>
+
+    <div class="gallery-links">
+      <a href="https://www.instagram.com/mukesh_photography_979/" target="_blank" rel="noopener">
+        Instagram
+      </a>
+      <a href="https://share.google/UKYMN9lGderK4PmUk" target="_blank" rel="noopener">
+        View on Google
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PART 10: CONTACT, LOCATION & FOOTER -->
+<style>
+.contact-section {
+  padding: 75px 6%;
+  background: #1c1a1a;
+  color: #fff;
+  text-align: center;
+}
+.contact-section h2,
+.contact-section h3 {
+  color: #c09b8d;
+}
+.contact-details {
+  max-width: 850px;
+  margin: 30px auto;
+  padding: 28px;
+  background: #29373f;
+  border: 1px solid #6a493f;
+  border-radius: 16px;
+}
+.contact-details p {
+  line-height: 1.8;
+  margin: 12px 0;
+}
+.contact-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 13px;
+  margin-top: 25px;
+}
+.contact-buttons a {
+  display: inline-block;
+  padding: 13px 20px;
+  border-radius: 8px;
+  background: #c09b8d;
+  color: #1c1a1a;
+  text-decoration: none;
+  font-weight: bold;
+}
+.map-frame {
+  width: 100%;
+  max-width: 850px;
+  height: 320px;
+  border: 1px solid #6a493f;
+  border-radius: 14px;
+  margin: 25px auto;
+}
+.site-footer {
+  padding: 28px 6%;
+  background: #111;
+  color: #ccc;
+  text-align: center;
+  border-top: 1px solid #6a493f;
+}
+.site-footer strong {
+  color: #c09b8d;
+}
+@media(max-width:600px) {
+  .map-frame { height: 260px; }
+}
+</style>
+
+<section class="contact-section" id="contact">
+  <h2>Visit Flying Saucer Jhansi</h2>
+  <p>Great food. Beautiful moments. Memorable experiences.</p>
+
+  <div class="contact-details">
+    <h3>Contact & Location</h3>
+
+    <p><strong>Address:</strong><br>
+      Hotel Rishabh, The Flying Saucer,<br>
+      Opposite Dhyanchand Stadium, Civil Lines,<br>
+      Gwal Toli, Jhansi, Uttar Pradesh 284003
+    </p>
+
+    <p><strong>Phone:</strong> 8960716660</p>
+
+    <div class="contact-buttons">
+      <a href="tel:8960716660">Call Restaurant</a>
+      <a href="https://wa.me/918960716660" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://share.google/UKYMN9lGderK4PmUk" target="_blank" rel="noopener">Get Directions</a>
+    </div>
+  </div>
+
+  <h3>Find Us on the Map</h3>
+  <iframe
+    class="map-frame"
+    src="https://www.google.com/maps?q=The%20Flying%20Saucer%20Jhansi&output=embed"
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+    allowfullscreen>
+  </iframe>
+</section>
+
+<footer class="site-footer">
+  <p><strong>THE FLYING SAUCER</strong> — JHANSI</p>
+  <p>Good Food • Great Ambience • Beautiful Memories</p>
+  <p>© 2026 Flying Saucer Jhansi. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
+
+<body>
